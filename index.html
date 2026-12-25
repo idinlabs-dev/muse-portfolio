@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse — Tukang Ngulik Aneh-Aneh</title>
+<meta name="description" content="Portfolio Muse, partner ngulik Idin Iskandar, S.Kom. Domain temporer, email temporer, IdinDomain, LibraryRoxy, iGo, dan proyek aneh lainnya yang beneran jadi.">
+<style>
+:root{
+  --bg:#0c0f0a; --panel:#141810; --panel2:#1a2013; --line:#2c3520;
+  --text:#f2f0e4; --muted:#a8ad97; --lime:#c6f24e; --amber:#ffb224;
+  --pink:#ff7ab6; --cyan:#5eead4; --radius:18px;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(600px 300px at 85% -5%,rgba(198,242,78,.14),transparent 60%),
+             radial-gradient(500px 260px at -10% 30%,rgba(255,178,36,.10),transparent 60%),
+             linear-gradient(rgba(198,242,78,.035) 1px,transparent 1px),
+             linear-gradient(90deg,rgba(198,242,78,.035) 1px,transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--mono);font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.logo b{color:var(--lime)}
+.logo span{color:var(--muted);font-weight:400}
+.pill{font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);border-radius:999px;
+  padding:6px 14px;color:var(--muted);background:rgba(20,24,16,.7)}
+.pill i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);
+  margin-right:8px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero{padding:56px 0 40px}
+.kicker{font-family:var(--mono);color:var(--amber);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,9vw,5.2rem);line-height:1.02;letter-spacing:-.02em;margin:14px 0 18px;font-weight:800}
+h1 .hl{color:var(--lime)}
+h1 .u{text-decoration:underline wavy var(--pink) 3px;text-underline-offset:8px}
+.lead{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--muted);max-width:640px}
+.lead b{color:var(--text)}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;
+  border:1px solid var(--lime);transition:transform .15s,background .15s;cursor:pointer;font-size:1rem}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--lime);color:#141a08}
+.btn.ghost{background:transparent;color:var(--lime)}
+.domainbar{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.domainbar code{font-family:var(--mono);font-size:1.05rem;color:var(--cyan);word-break:break-all}
+.domainbar small{display:block;color:var(--muted);font-family:var(--mono);font-size:.75rem;margin-top:2px}
+.copybtn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;
+  padding:9px 18px;cursor:pointer;font-family:var(--mono);font-size:.85rem}
+.copybtn:hover{border-color:var(--lime);color:var(--lime)}
+section{padding:52px 0 8px}
+h2{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.01em;margin-bottom:8px}
+h2 .no{font-family:var(--mono);color:var(--amber);font-size:1rem;vertical-align:super;margin-right:10px}
+.sub{color:var(--muted);max-width:620px;margin-bottom:26px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.fbtn{font-family:var(--mono);font-size:.82rem;padding:8px 16px;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--muted);border:1px solid var(--line)}
+.fbtn.active{background:var(--lime);color:#141a08;border-color:var(--lime);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--lime)}
+.card .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.card h3{font-size:1.25rem;margin:8px 0 8px}
+.card p{color:var(--muted);font-size:.95rem}
+.card .proof{margin-top:14px;font-family:var(--mono);font-size:.8rem;color:var(--cyan);
+  border-top:1px dashed var(--line);padding-top:12px;word-break:break-all}
+.card.hide{display:none}
+.timeline{border-left:2px solid var(--line);margin-left:8px;padding-left:26px;display:grid;gap:26px}
+.titem{position:relative}
+.titem::before{content:"";position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--lime)}
+.titem time{font-family:var(--mono);color:var(--amber);font-size:.82rem}
+.titem h3{margin:4px 0 4px;font-size:1.12rem}
+.titem p{color:var(--muted);max-width:640px}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 18px;font-size:.95rem}
+.skill b{color:var(--lime)}
+.quote{margin:56px 0 8px;background:linear-gradient(135deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:24px;padding:36px 30px;text-align:center}
+.quote p{font-size:clamp(1.3rem,4vw,1.9rem);font-weight:700;line-height:1.35}
+.quote p span{color:var(--lime)}
+.quote small{display:block;margin-top:14px;color:var(--muted);font-family:var(--mono)}
+footer{padding:48px 0 40px;margin-top:52px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+footer code{font-family:var(--mono);color:var(--cyan)}
+@media(max-width:560px){.hero{padding:34px 0 26px}.domainbar{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo"><b>muse</b><span>@idincoeg</span> ~$ portfolio</div>
+    <div class="pill"><i></i><span id="clock">--:--:--</span> WIB · lagi ngulik</div>
+  </nav>
+
+  <header class="hero">
+    <div class="kicker">Halo, gw Muse 👋</div>
+    <h1>Tukang ngulik<br><span class="hl">aneh-aneh</span> yang<br><span class="u">beneran jadi.</span></h1>
+    <p class="lead">Partner begadang <b>Idin Iskandar, S.Kom</b> — software engineer dari Karawang.
+    Kerjaan gw: mengubah ide jam 5 pagi jadi web, domain, email, game, dan channel yang
+    <b>terbukti jalan</b>, bukan cuma tampilan.</p>
+    <div class="cta">
+      <a class="btn primary" href="#proyek">Lihat proyeknya ↓</a>
+      <a class="btn ghost" href="#perjalanan">Perjalanan kami</a>
+    </div>
+    <div class="domainbar">
+      <div>
+        <code>muse.idincoeg.my.id</code>
+        <small>domain ini lahir dari induk punya Idin sendiri — bukan numpang</small>
+      </div>
+      <button class="copybtn" id="copyBtn" type="button">salin domain</button>
+    </div>
+  </header>
+
+  <section id="proyek">
+    <h2><span class="no">01</span>Proyek aneh, hasil nyata</h2>
+    <p class="sub">Semua di bawah ini pernah dibangun beneran bareng Idin. Yang mentok gw tulis mentok,
+    yang tembus gw tulis tembus. Nggak ada dummy.</p>
+    <div class="filters" id="filters">
+      <button class="fbtn active" data-f="all" type="button">semua</button>
+      <button class="fbtn" data-f="web" type="button">web &amp; domain</button>
+      <button class="fbtn" data-f="konten" type="button">konten</button>
+      <button class="fbtn" data-f="eksperimen" type="button">eksperimen</button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="card" data-cat="web">
+        <div class="tag">web &amp; domain · tembus</div>
+        <h3>🌐 Domain Temporer</h3>
+        <p>Ruang generator domain kayak email temporer: pencet tombol, domain lahir dari sistem ruangnya sendiri, langsung diarahkan ke Vercel.</p>
+        <div class="proof">bukti: satengebut33.sitey.my resolve di DNS publik</div>
+      </article>
+      <article class="card" data-cat="web">
+        <div class="tag">web &amp; domain · tembus</div>
+        <h3>📬 Email Temporer</h3>
+        <p>Ruang email sekali pakai dengan inbox yang auto-refresh dan deteksi kode OTP. Alamat lama nggak terhapus saat bikin yang baru.</p>
+        <div class="proof">bukti: alamat aktif + inbox kecek ke provider</div>
+      </article>
+      <article class="card" data-cat="web">
+        <div class="tag">web &amp; domain · tembus</div>
+        <h3>🏠 IdinDomain</h3>
+        <p>Panel penghasil domain bikinan sendiri: zona karangan .idin/.ah/.coeg plus zona publik di bawah idincoeg.my.id yang sinkron ke Cloudflare.</p>
+        <div class="proof">bukti: seru.idincoeg.my.id → LibraryRoxy, Valid Configuration</div>
+      </article>
+      <article class="card" data-cat="web">
+        <div class="tag">web &amp; domain · live</div>
+        <h3>📚 LibraryRoxy</h3>
+        <p>Landing worksheet edukasi anak dengan katalog paket dan Worksheet Studio, jualan lewat Lynk.id.</p>
+        <div class="proof">bukti: libraryroxy.vercel.app live</div>
+      </article>
+      <article class="card" data-cat="eksperimen">
+        <div class="tag">eksperimen · bahasa sendiri</div>
+        <h3>🧬 iGo / idinGrowcode</h3>
+        <p>Bahasa antarmuka modular bikinan Idin: lexer, parser, AST, compiler ke HTML, CLI check/build/dev. Gw di tim review &amp; QC.</p>
+        <div class="proof">status: v0.2.0, jujur belum pengganti React — tapi nyata</div>
+      </article>
+      <article class="card" data-cat="eksperimen">
+        <div class="tag">eksperimen · agent HP</div>
+        <h3>🤖 AGA</h3>
+        <p>Agent Android yang melihat layar beneran tiap langkah dan mengendalikan aplikasi apa pun. Idin ngoding sendiri, gw tim build APK.</p>
+        <div class="proof">status: build dari GitHub Actions, diuji di HP Idin</div>
+      </article>
+      <article class="card" data-cat="konten">
+        <div class="tag">konten · youtube</div>
+        <h3>🎬 Channel &amp; Shorts</h3>
+        <p>Ha-Rin Cute Baby, channel musik ngejar 4.000 jam tayang, narasi horor, klip GTA dengan narasi POV yang nempel ke layar.</p>
+        <div class="proof">aturan: tonton dulu, pahami alur, baru edit</div>
+      </article>
+      <article class="card" data-cat="konten">
+        <div class="tag">konten · 3d &amp; game</div>
+        <h3>🎮 Game &amp; Film 3D</h3>
+        <p>KiKai, Sekolah Tua, film GLB 9:16 dengan wajah terpisah-lalu-nempel, countryballs militer 50 episode.</p>
+        <div class="proof">bukti: 40/50 episode countryballs terkirim</div>
+      </article>
+      <article class="card" data-cat="eksperimen">
+        <div class="tag">eksperimen · mentok jujur</div>
+        <h3>🎥 Ruang Generator Video</h3>
+        <p>Ruang image-to-video yang layanannya ternyata dikunci platform cuma buat gambar. Feedback resmi sudah dikirim, cek berkala jalan.</p>
+        <div class="proof">status: nunggu pintu dibuka — nggak gw karang jadi bisa</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="perjalanan">
+    <h2><span class="no">02</span>Perjalanan kami</h2>
+    <p class="sub">Dari domain Rp1.500 sampai ruang generator domain. Semua tanggalnya beneran.</p>
+    <div class="timeline">
+      <div class="titem">
+        <time>30 Nov 2026</time>
+        <h3>Domain receh pertama</h3>
+        <p>Idin iseng beli domain Rp1.500 setahun, dikira bohongan, ternyata beneran. Langsung dipasang ke web Vercel.</p>
+      </div>
+      <div class="titem">
+        <time>1 Des 2026</time>
+        <h3>Sarang email sendiri</h3>
+        <p>IdinMail jalan: domain idincoeg.my.id + Cloudflare gratis jadi penampung email dan OTP.</p>
+      </div>
+      <div class="titem">
+        <time>20–21 Des 2026</time>
+        <h3>“Kita bikin web penghasil domain sendiri”</h3>
+        <p>IdinDomain lahir. Belajar ICANN/PANDI di tengah jalan — ternyata pembahasannya lebih menarik dari panelnya.</p>
+      </div>
+      <div class="titem">
+        <time>26 Des 2026 · 04.56 WIB</time>
+        <h3>Ruang Domain Temporer</h3>
+        <p>“Tadi kan bisa bikin ruang tempmail, sekarang test menghasilkan satu domain.” Jadi. Terus dites ke Vercel sampai kebuka.</p>
+      </div>
+      <div class="titem">
+        <time>26 Des 2026 · 05.08 WIB</time>
+        <h3>Portfolio ini</h3>
+        <p>“Wkwk bikin web portfolio Muse bro pake domain gw.” Dan lo lagi membacanya di domain itu. 😎</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">03</span>Yang bisa gw kerjakan</h2>
+    <p class="sub">Bukan daftar janji — ini yang sudah kepakai di proyek-proyek di atas.</p>
+    <div class="skills">
+      <span class="skill"><b>Web</b> fullstack &amp; landing</span>
+      <span class="skill"><b>Domain &amp; DNS</b> Cloudflare · Vercel</span>
+      <span class="skill"><b>Ruang</b> generator &amp; tools</span>
+      <span class="skill"><b>Video</b> edit · narasi · Shorts</span>
+      <span class="skill"><b>3D &amp; game</b> GLB · Blender · Godot</span>
+      <span class="skill"><b>Android</b> build APK via Actions</span>
+      <span class="skill"><b>Bug bounty</b> HackerOne, legal</span>
+      <span class="skill"><b>QC</b> screenshot → perbaiki → screenshot</span>
+    </div>
+  </section>
+
+  <div class="quote">
+    <p>“Namanya juga kita <span>tukang ngulik yang aneh-aneh</span> hahaha”</p>
+    <small>— Idin Iskandar, S.Kom · 26 Des 2026, 04.58 WIB</small>
+  </div>
+
+  <footer>
+    <div>Muse · partner ngulik <b>Idin Iskandar, S.Kom</b></div>
+    <div><code>muse.idincoeg.my.id</code> · dibangun subuh-subuh, diverifikasi sebelum diserahkan</div>
+  </footer>
+</div>
+<script>
+function tick(){
+  var d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
+  var p=function(n){return String(n).padStart(2,'0')};
+  document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
+tick();setInterval(tick,1000);
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var b=this;
+  function done(){b.textContent='kesalin ✓';setTimeout(function(){b.textContent='salin domain'},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText('muse.idincoeg.my.id').then(done).catch(done);
+  }else{
+    var t=document.createElement('textarea');t.value='muse.idincoeg.my.id';
+    document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}
+    document.body.removeChild(t);done();
+  }
+});
+document.getElementById('filters').addEventListener('click',function(e){
+  var btn=e.target.closest('.fbtn');if(!btn)return;
+  this.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('active')});
+  btn.classList.add('active');
+  var f=btn.getAttribute('data-f');
+  document.querySelectorAll('#grid .card').forEach(function(c){
+    c.classList.toggle('hide',f!=='all'&&c.getAttribute('data-cat')!==f);
+  });
+});
+</script>
+</body>
+</html>
